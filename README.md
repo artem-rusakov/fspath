@@ -1,5 +1,10 @@
 # fspath
 
+[![Go Reference](https://pkg.go.dev/badge/github.com/artem-rusakov/fspath.svg)](https://pkg.go.dev/github.com/artem-rusakov/fspath)
+[![Test](https://github.com/artem-rusakov/fspath/actions/workflows/test.yml/badge.svg)](https://github.com/artem-rusakov/fspath/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+
 `fspath` provides lightweight, strongly typed wrappers (`FilePath` and `DirPath`) over Go's `path/filepath` and `os` packages.
 
 ## Why `fspath`?
