@@ -1,0 +1,33 @@
+# Compiled binaries and build artifacts
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/bin/
+/dist/
+
+# Test binaries and coverage profiles
+*.test
+*.out
+coverage.txt
+coverage.html
+
+# Go workspace file (keep local multi-module workspaces out of library repos)
+go.work
+go.work.sum
+
+# Local environment files
+.env
+.env.local
+
+# IDE and editor directories
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS metadata files
+.DS_Store
+Thumbs.db
