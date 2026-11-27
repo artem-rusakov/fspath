@@ -35,9 +35,29 @@ package main
 
 import (
 	"fmt"
+    "io/fs"
 
 	"github.com/artem-rusakov/fspath"
 )
+
+func saveConfig(cfg fspath.FilePath, data []byte) error {
+	if err := cfg.Dir().MkdirAll(0755); err != nil {
+		return err
+	}
+	return cfg.WriteFile(data, 0644)
+}
+
+func listFiles(dir fspath.DirPath) error {
+	return dir.WalkDir(func(path string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if !d.IsDir() {
+			fmt.Println(path)
+		}
+		return nil
+	})
+}
 
 func main() {
 	root, err := fspath.WorkingDir()
@@ -45,22 +65,14 @@ func main() {
 		panic(err)
 	}
 
-	relCfg := fspath.JoinFilePath("config", "app.json")
-	if !relCfg.IsLocal() {
-		panic("unexpected path traversal")
-	}
-
-	cfg := root.JoinFile(relCfg.String())
-	if err := cfg.Dir().MkdirAll(0755); err != nil {
+	cfg := root.JoinFile("config", "app.json")
+	if err := saveConfig(cfg, []byte(`{"debug": true}`)); err != nil {
 		panic(err)
 	}
 
-	if err := cfg.WriteFile([]byte(`{"debug": true}`), 0644); err != nil {
+	if err := listFiles(cfg.Dir()); err != nil {
 		panic(err)
 	}
-
-	exists, err := cfg.Exists()
-	fmt.Println(exists, err)
 }
 ```
 
