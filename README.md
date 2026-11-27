@@ -46,11 +46,12 @@ func main() {
 		panic(err)
 	}
 
-	cfg := root.JoinDir("config").JoinFile("app.json")
-	if !cfg.IsLocal() {
+	relCfg := fspath.JoinFilePath("config", "app.json")
+	if !relCfg.IsLocal() {
 		panic("unexpected path traversal")
 	}
 
+	cfg := root.JoinFile(relCfg.String())
 	if err := cfg.Dir().MkdirAll(0755); err != nil {
 		panic(err)
 	}
