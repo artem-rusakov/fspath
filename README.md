@@ -35,7 +35,7 @@ package main
 
 import (
 	"fmt"
-    "io/fs"
+	"io/fs"
 
 	"github.com/artem-rusakov/fspath"
 )
